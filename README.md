@@ -1,0 +1,1 @@
+# Berpikir-Komputasional-KKA-kelas-7
