@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berpikir Komputasional - Modul Interaktif Kelas V</title>
+<style>
+:root{--ink:#1f2850;--soft:#56608a;--bg:#f3f5ff;--card:#fff;--pri:#4b45c6;--teal:#0b7f76;--org:#b4530a;--pink:#b4245f;--ok:#14703a;--okbg:#e3f7e9;--no:#ad2323;--nobg:#fdeaea;--line:#dde1f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Nunito,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:70px}
+header{background:linear-gradient(120deg,#4b45c6,#7b3fc0 60%,#b4245f);color:#fff;position:sticky;top:0;z-index:5}
+.bar{max-width:960px;margin:auto;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar b{flex:1;min-width:150px}
+nav{max-width:960px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button{background:#ffffff26;color:#fff;border:0;border-radius:99px;padding:7px 14px;white-space:nowrap;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:#fff;color:var(--pri);font-weight:700}
+main{max-width:960px;margin:auto;padding:18px 16px}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.25}
+h2{font-size:1.35rem;margin-bottom:8px;color:var(--pri)}
+h3{font-size:1.08rem;margin:16px 0 6px}
+p{margin:7px 0}ul,ol{padding-left:22px;margin:6px 0}li{margin:3px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px #2a2f7a12}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.tile{text-align:left;font:inherit;color:inherit;border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;cursor:pointer}
+.tile:hover{border-color:var(--pri);transform:translateY(-2px)}
+.tile i{font-style:normal;font-size:2rem;display:block}.tile b{display:block}.tile span{color:var(--soft);font-size:.9rem}
+.grid .card{margin:0}
+.btn{font:inherit;font-weight:700;border:2px solid var(--pri);background:var(--pri);color:#fff;border-radius:12px;padding:9px 18px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--pri)}.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}
+svg{max-width:100%;height:auto}
+figure{margin:12px 0;text-align:center}figcaption{font-size:.85rem;color:var(--soft)}
+.prog{height:12px;background:#e4e7f8;border-radius:9px;overflow:hidden;margin:6px 0}
+.prog div{height:100%;background:linear-gradient(90deg,#0b7f76,#35b07a);transition:width .3s}
+.tip,.sum,.ex,.guru{border-radius:14px;padding:12px 15px;margin:12px 0}
+.tip{background:#fff4da;border-left:6px solid #e39a12}
+.ex{background:#e6f6f4;border-left:6px solid var(--teal)}
+.sum{background:#eeeafd;border-left:6px solid var(--pri)}
+.guru{background:#f4f4f7;border:1px dashed #8b90ad;font-size:.9rem}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:#fff;border:2px solid var(--pri);border-radius:12px;padding:6px 11px;font-weight:600;font-size:.92rem}
+.flow em{font-style:normal;color:var(--pink);font-weight:800}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:99px;padding:5px 13px;font:inherit;font-size:.85rem;white-space:nowrap;cursor:pointer;color:var(--ink)}
+.chips button.on{border-color:var(--pri);background:var(--pri);color:#fff}
+.chips button.done:not(.on){background:var(--okbg);border-color:#8fd3a6}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:#eeeafd}
+pre{background:#202755;color:#f4f5ff;border-radius:14px;padding:14px;white-space:pre-wrap;font:600 .95rem/1.7 Consolas,monospace}
+.tag{display:inline-block;border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:700;background:#eeeafd;color:var(--pri);margin:0 5px 6px 0}
+.opt{display:flex;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:13px;padding:11px 13px;margin-top:9px;cursor:pointer}
+.opt.sel{border-color:var(--pri);background:#eeeafd;font-weight:700}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--no);background:var(--nobg)}
+.opt:disabled{cursor:default}
+select,input[type=text]{font:inherit;color:var(--ink);padding:9px;border:2px solid var(--line);border-radius:11px;width:100%;background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-top:10px}
+.step{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:7px 9px;margin-top:8px}
+.step span{flex:1}
+.step button{width:40px;height:38px;border:0;border-radius:9px;background:#eeeafd;color:var(--pri);font-size:1.1rem;cursor:pointer}
+.step button:disabled{opacity:.3}
+.fb{border-radius:14px;padding:12px 15px;margin-top:14px}.fb.good{background:var(--okbg);border:2px solid #7fcb98}.fb.bad{background:var(--nobg);border:2px solid #e6a0a0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dots button{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-weight:700}
+.dots button.filled{background:#d9d5fb}.dots button.on{border-color:var(--pink);border-width:3px}
+.score{font-size:3.6rem;font-weight:800;color:var(--pri);line-height:1.1}
+label{display:block;font-weight:700;margin-top:10px}
+#wm{position:fixed;left:0;right:0;bottom:0;background:#1f2850ee;color:#fff;text-align:center;font-size:.8rem;padding:7px 12px;z-index:6}
+#printArea{display:none}
+:focus-visible{outline:3px solid #e39a12;outline-offset:2px}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.hero figure{max-width:170px;margin:auto}.pair{grid-template-columns:1fr;gap:4px}.card{padding:14px}}
+@page{size:A4;margin:14mm 14mm 18mm}
+@media print{
+ body{background:#fff;padding:0;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,main{display:none!important}
+ #printArea{display:block}
+ .card{box-shadow:none;border:0;border-radius:0;padding:0;margin-bottom:18px}
+ .lesson{break-before:page}
+ h2,h3{break-after:avoid}figure,.tip,.ex,.sum,.guru,tr,pre,.flow,.grid .card{break-inside:avoid}
+ figure svg{max-height:52mm}figure svg[aria-label^="Rantai"],figure svg[aria-label^="Peta konsep"]{max-height:90mm}figure{margin:6px 0}
+ .lesson{font-size:10.5pt}.pt{width:100%;border:0}.pt>tbody>tr>td,.pt>tfoot>tr>td{border:0;padding:0}.pt>tbody>tr{break-inside:auto}.pt>tfoot{display:table-footer-group}.space{height:12mm}
+ .grid{grid-template-columns:1fr 1fr}.grid .card{border:1px solid var(--line);padding:8px;border-radius:10px}
+ #wm{position:fixed;background:#fff;color:#444;border-top:1px solid #bbb;padding:3px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><b>🧠 Berpikir Komputasional · Kelas V</b><span id="pgTxt"></span></div>
+ <nav id="nav" aria-label="Menu utama"></nav>
+</header>
+<main id="app" aria-live="polite"></main>
+<div id="printArea"></div>
+<footer id="wm">© 2026 Siti Sundari, M.Pd.</footer>
+<noscript><p style="padding:20px">Aktifkan JavaScript di browser untuk memakai modul ini.</p></noscript>
+<script>
+"use strict";
+/* ===== Penyimpanan aman ===== */
+const store = {
+ get(k,d){try{const v=localStorage.getItem("bk5_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("bk5_"+k,JSON.stringify(v))}catch(e){}}
+};
+let prog = Object.assign({read:[],drill:[],best:null}, store.get("prog",{}));
+const saveProg=()=>{store.set("prog",prog);header()};
+
+/* ===== Ilustrasi (SVG buatan sendiri) ===== */
+const T=(x,y,t,s=14,c="#1f2850",w=700)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="${w}" fill="${c}">${t}</text>`;
+const R=(x,y,w,h,f,s="none",r=12)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="2"/>`;
+const svg=(vb,label,body,mw=620)=>`<svg viewBox="${vb}" role="img" aria-label="${label}" style="width:100%;max-width:${mw}px" font-family="Segoe UI,Arial,sans-serif">${body}</svg>`;
+const fig=(s,c)=>`<figure>${s}<figcaption>${c}</figcaption></figure>`;
+const robot=()=>svg("0 0 200 200","Robot pembantu belajar",
+ `<circle cx="100" cy="102" r="94" fill="#ffffff"/><path d="M100 38V20" stroke="#4b45c6" stroke-width="6"/><circle cx="100" cy="18" r="9" fill="#f2a81d"/>${R(52,38,96,72,"#7c75e6","none",24)}${R(64,52,72,42,"#fff")}<circle cx="84" cy="70" r="8" fill="#1f2850"/><circle cx="116" cy="70" r="8" fill="#1f2850"/><path d="M85 83q15 11 30 0" stroke="#1f2850" stroke-width="4" fill="none" stroke-linecap="round"/>${R(64,116,72,52,"#13a195")}<path d="M62 126L36 146M138 126l28-22" stroke="#4b45c6" stroke-width="10" stroke-linecap="round"/>${T(100,150,"💡",26)}${R(74,170,16,20,"#4b45c6","none",5)}${R(110,170,16,20,"#4b45c6","none",5)}`,190);
+function cards(items,label,arrow=true){ // alur vertikal
+ const h=items.length*70-14;
+ return svg(`0 0 360 ${h}`,label,items.map((it,i)=>{const y=i*70;return R(6,y+2,348,44,it[2],it[3])+T(36,y+31,it[0],22)+T(200,y+30,it[1],14)+(arrow&&i<items.length-1?T(180,y+65,"▼",15,"#b4245f"):"")}).join(""),420);
+}
+const PIC={
+ masalah:()=>cards([["🧸","Mainan Arif rusak, ia bingung","#fdeaea","#d98080"],["🔍","Cari bagian rusak: baut belum terpasang","#fff4da","#e39a12"],["🎉","Mainan berhasil diperbaiki","#e3f7e9","#4fae72"]],"Memahami masalah mainan rusak"),
+ why:()=>svg("0 0 420 330","Rantai lima mengapa",["Tidak merapikan setelah belajar","Karena buru-buru pergi","Tidak punya jadwal harian teratur","Belum pernah membuat daftar kegiatan","Tidak tahu cara membuat jadwal"].map((t,i)=>{const x=8+i*18,y=i*66+4;return R(x,y,320,46,["#eeeafd","#e6f6f4","#fff4da","#fdeaf2","#ffe0c2"][i],"#4b45c6")+`<circle cx="${x+26}" cy="${y+23}" r="15" fill="#4b45c6"/>`+T(x+26,y+28,i+1,14,"#fff")+T(x+178,y+28,t,13)}).join(""),480),
+ pilar:()=>svg("0 0 400 280","Empat cara berpikir komputasional",[[8,8,"🧩","Dekomposisi","memecah masalah","#eeeafd"],[206,8,"🔁","Pengenalan Pola","melihat yang berulang","#e6f6f4"],[8,146,"🎯","Abstraksi","fokus hal penting","#fff4da"],[206,146,"📝","Algoritma","langkah berurutan","#fdeaf2"]].map(a=>R(a[0],a[1],186,126,a[5],"#4b45c6",18)+T(a[0]+93,a[1]+48,a[2],34)+T(a[0]+93,a[1]+82,a[3],16)+T(a[0]+93,a[1]+106,a[4],13,"#56608a",500)).join(""),460),
+ pola:()=>{let b="";const C=["#d9363e","#f2b60f"];for(let i=0;i<6;i++){const x=38+i*64;b+=`<ellipse cx="${x}" cy="38" rx="22" ry="27" fill="${C[i%2]}"/><path d="M${x} 65q-8 12 0 24" stroke="#56608a" fill="none" stroke-width="2"/>`}[2,4,6,8,10,"?"].forEach((n,i)=>{b+=R(14+i*64,104,48,44,"#fff","#4b45c6")+T(38+i*64,133,n,20)});["⚽","⭐","🔺","⚽","⭐","❓"].forEach((e,i)=>b+=T(38+i*64,190,e,30));return svg("0 0 396 205","Pola warna, pola bilangan, dan pola bentuk",b,520)},
+ abstrak:()=>svg("0 0 400 230","Peta sekolah sederhana",R(4,4,392,222,"#eaf7e4","#7ab668")+R(24,24,150,80,"#bcd9ff","#3568b0")+T(99,70,"Ruang Kelas",16)+R(226,24,150,80,"#ffd9a8","#b4530a")+T(301,70,"Kantin 🍽️",16)+R(70,132,260,76,"#cdeeb9","#4d8a3a")+T(200,176,"Lapangan ⚽",16)+`<path d="M99 104v28M301 104v28M174 64h52" stroke="#8b7a55" stroke-width="6" stroke-dasharray="8 6"/>`,440),
+ algo:()=>cards([["📅","1. Cek jadwal pelajaran besok","#eeeafd","#4b45c6"],["📚","2. Masukkan buku dan alat tulis","#e6f6f4","#0b7f76"],["👕","3. Siapkan seragam dan perlengkapan","#fff4da","#e39a12"],["🎒","4. Letakkan tas di tempat terlihat","#fdeaf2","#b4245f"]],"Algoritma menyiapkan perlengkapan sekolah"),
+ balok:()=>{const stack=(cx,w,o)=>w.map((v,i)=>R(cx-v/2+o[i],150-i*36,v,34,["#4b45c6","#0b7f76","#e39a12","#b4245f"][i],"none",5)).join("");return svg("0 0 400 220","Balok tidak stabil dibandingkan balok tersusun dari besar ke kecil",stack(100,[50,120,40,100],[0,16,-34,24])+stack(300,[140,110,80,50],[0,0,0,0])+`<path d="M10 186h380" stroke="#56608a" stroke-width="3"/>`+T(100,210,"❌ Instruksi kurang jelas",13)+T(300,210,"✅ Instruksi lengkap",13),520)}
+};
+/* ===== MATERI ===== */
+const box=(c,h)=>`<div class="${c}">${h}</div>`;
+const flow=a=>`<div class="flow">${a.map(x=>`<span>${x}</span>`).join("<em>➜</em>")}</div>`;
+const ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+const mini=a=>`<div class="grid">${a.map(x=>`<div class="card"><b>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div>`;
+const LESSONS=[
+{sub:"A",title:"Memahami Masalah Sehari-hari",html:()=>`
+<p><b>Masalah</b> adalah keadaan yang terasa aneh, tidak sesuai, atau membuat kita tidak nyaman. Contohnya buku tertinggal, lupa mengerjakan tugas, atau antrean kantin yang kacau. Walau terlihat sepele, masalah bisa mengganggu kegiatan belajar.</p>
+<p><b>Memahami masalah adalah langkah pertama menemukan solusi.</b> Kalau kita tidak tahu apa yang salah dan penyebabnya, kita tidak tahu cara memperbaikinya.</p>
+${fig(PIC.masalah(),"Cari dulu bagian yang rusak, baru perbaiki.")}
+<h3>Empat pertanyaan untuk memahami masalah</h3>
+<div class="tw"><table><tr><th>Pertanyaan</th><th>Contoh jawaban</th></tr>
+<tr><td>Apa yang sedang terjadi?</td><td>"Aku lupa membawa buku."</td></tr>
+<tr><td>Mengapa ini terjadi?</td><td>"Aku tidak menyiapkan barang yang harus dibawa."</td></tr>
+<tr><td>Apa akibatnya?</td><td>"Aku tidak bisa mengikuti pelajaran dengan baik."</td></tr>
+<tr><td>Apa yang bisa kulakukan agar tidak terulang?</td><td>"Menyiapkan tas sejak hari sebelumnya."</td></tr></table></div>
+${box("tip","💡 Jika masalah terus berulang, mungkin penyebabnya belum kamu pahami.")}`},
+{sub:"A",title:"Mencari Penyebab Utama: 5 Mengapa",html:()=>`
+<p>Mencari tahu mengapa suatu hal bisa terjadi disebut <b>analisis masalah</b>. Satu masalah bisa punya lebih dari satu penyebab. Antrean kantin bisa panjang karena anak lama memilih makanan, atau karena hanya ada satu kasir.</p>
+<p>Penyebab yang terlihat belum tentu penyebab utamanya. Salah satu caranya adalah bertanya <b>"Mengapa?"</b> berulang kali. Ini disebut <b>Metode Rantai 5 Mengapa</b>.</p>
+<h3>Langkah-langkahnya</h3>
+${ol(["Tuliskan masalahnya.","Tanyakan \"Mengapa hal ini terjadi?\"","Jadikan jawaban tadi bahan pertanyaan \"Mengapa?\" berikutnya.","Ulangi sampai penyebab utamanya ditemukan.","Tentukan solusi untuk penyebab utama itu."])}
+<h3>Contoh: kamar selalu berantakan</h3>
+${fig(PIC.why(),"Setiap jawaban menjadi bahan pertanyaan berikutnya.")}
+${box("ex","<b>Penyebab utama:</b> tidak tahu cara membuat jadwal harian.<br><b>Solusi:</b> membuat jadwal harian agar ada waktu khusus untuk bermain dan merapikan barang.")}
+${box("tip","💡 Cara ini bisa dipakai untuk masalah di rumah, sekolah, dan lingkungan sekitar.")}`},
+{sub:"B",title:"Memecahkan Masalah secara Sistematis",html:()=>`
+<p><b>Berpikir komputasional</b> adalah cara berpikir yang teratur, sistematis, dan logis untuk memecahkan masalah. Cara ini dipakai saat komputer menghitung banyak penjumlahan, mengenali gambar, atau mencari rute tercepat. Kita juga bisa memakainya sehari-hari.</p>
+${box("guru","<b>Catatan untuk Guru:</b> komputer tidak berpikir seperti manusia. Komputer menjalankan instruksi atau program yang dirancang untuk menyelesaikan masalah. Berpikir komputasional adalah cara berpikir yang dapat dilatih siapa saja, juga tanpa komputer.")}
+<h3>Contoh: Rafi sering lupa membawa buku</h3>
+${flow(["1. Amati masalah","2. Cari penyebab","3. Rencanakan solusi","4. Susun langkah"])}
+${ol(["<b>Masalah:</b> sering lupa membawa buku karena tergesa-gesa.","<b>Penyebab:</b> tidak menyiapkan perlengkapan sekolah sebelumnya.","<b>Solusi:</b> menyiapkan perlengkapan pada malam hari sebelum tidur.","<b>Langkah:</b> lihat jadwal besok ➜ ambil buku sesuai jadwal ➜ masukkan buku dan alat tulis ke tas ➜ periksa kelengkapan ➜ letakkan tas di tempat terlihat."])}
+${box("ex","<b>Contoh lain:</b> Pepi sulit menemukan penghapus. Penyebabnya, barang tidak tersusun rapi. Solusinya, mengelompokkan alat tulis dalam kotak khusus. Lalu ia merapikan meja setiap selesai belajar dan melakukannya setiap hari.")}`},
+{sub:"B",title:"Empat Cara Berpikir Komputasional",html:()=>`
+${fig(PIC.pilar(),"Empat bekal pemecah masalah.")}
+<h3>Cerita Pepi: sering ada barang tertinggal</h3>
+${mini([["🧩 Dekomposisi","Masalah dipecah: bangun terlambat, sarapan tergesa-gesa, tidak sempat memeriksa perlengkapan, barang tertinggal."],["🔁 Pengenalan Pola","Bangun terlambat ➜ tergesa-gesa ➜ barang tertinggal."],["🎯 Abstraksi","Hal terpenting: barang tidak disiapkan sebelum tidur dan bangun terlalu siang."],["📝 Algoritma","Siapkan perlengkapan sebelum tidur ➜ pasang alarm ➜ bangun, mandi, sarapan tanpa menunda ➜ periksa tas lagi."]])}`},
+{sub:"B",title:"Dekomposisi dan Pengenalan Pola",html:()=>`
+<h3>🧩 Dekomposisi</h3>
+<p><b>Dekomposisi</b> adalah memecah masalah atau tugas besar menjadi bagian-bagian kecil, lalu menyelesaikannya satu per satu agar lebih mudah dan teratur.</p>
+${box("ex","<b>Membereskan kamar</b>, salah satu urutannya:"+flow(["🧹 Ambil sapu","Sapu lantai","Rapikan meja","📚 Susun buku"])+"Bermain gawai lalu tidur membuat tugas tidak selesai.")}
+<h3>🔁 Pengenalan Pola</h3>
+<p><b>Pengenalan pola</b> adalah kemampuan melihat hal yang berulang atau mengikuti aturan tertentu. Dengan mengenali pola, kita bisa bekerja lebih cepat, menyelesaikan masalah yang mirip, dan memperkirakan kejadian berikutnya.</p>
+${fig(PIC.pola(),"Pola warna, pola bilangan (bertambah 2), dan pola bentuk.")}
+${ul(["<b>Pola bentuk:</b> urutan bentuk yang berulang.","<b>Pola warna:</b> urutan warna yang berulang.","<b>Pola bilangan:</b> urutan angka dengan aturan tertentu.","<b>Sehari-hari:</b> jadwal pelajaran yang berulang setiap minggu."])}`},
+{sub:"B",title:"Abstraksi dan Algoritma",html:()=>`
+<h3>🎯 Abstraksi</h3>
+<p><b>Abstraksi</b> artinya fokus pada hal penting dan mengesampingkan hal yang tidak diperlukan, sehingga masalah menjadi lebih sederhana. Contohnya, saat mencari nama teman di daftar panjang, kita melihat huruf awalnya.</p>
+${fig(PIC.abstrak(),"Peta sekolah cukup memuat bagian utama, tidak perlu setiap jendela atau bangku.")}
+${box("tip","💡 Penting atau tidaknya suatu informasi tergantung tujuanmu. Tanyakan: \"Apa yang sedang ingin kuselesaikan?\"")}
+<h3>📝 Algoritma</h3>
+<p><b>Algoritma</b> adalah urutan langkah untuk menyelesaikan masalah atau tugas. Algoritma bukan hanya milik komputer. Kita memakainya saat menyikat gigi atau melakukan percobaan sains.</p>
+${fig(PIC.algo(),"Contoh algoritma sehari-hari.")}
+${box("ex","<b>Menyikat gigi:</b> ambil sikat dan pasta gigi ➜ oleskan pasta ➜ sikat bagian depan, samping, hingga dalam ➜ berkumur dengan air bersih ➜ bersihkan dan simpan sikat.")}
+<p>Urutan yang salah bisa membuat tujuan gagal. Semakin jelas algoritmanya, semakin mudah tugas diselesaikan.</p>`},
+{sub:"B",title:"Tips Memecahkan Masalah",html:()=>`
+${mini([["🤔 Pikirkan dulu","Jangan asal memilih atau tergesa-gesa."],["🔍 Pahami dulu","Cari penyebab utama sebelum mencari solusi."],["✂️ Sederhanakan","Pecah masalah yang terasa rumit."],["💪 Berani mencoba","Kesalahan membantu kita belajar."],["👂 Dengarkan","Pendapat teman atau guru bisa menambah ide."],["✅ Periksa lagi","Pastikan solusinya benar-benar berhasil."],["🤝 Bekerja sama","Cari jalan keluar, bukan siapa yang salah."],["🔄 Coba cara lain","Jika satu cara gagal, coba cara yang lain."]])}
+${box("tip","💡 Berpikirlah tenang, cari penyebabnya, lalu susun langkah yang jelas.")}`},
+{sub:"C",title:"Instruksi Logis dan Terstruktur",html:()=>`
+<p>Instruksi yang <b>logis</b> masuk akal. Instruksi yang <b>terstruktur</b> tersusun rapi dan berurutan. Instruksi yang jelas dan berurutan dapat menjadi algoritma, baik untuk kegiatan sehari-hari maupun untuk membuat program komputer.</p>
+${box("ex","<b>Memakai sepatu:</b>"+ol(["Ambil sepasang sepatu.","Masukkan kaki ke dalam sepatu.","Ikat tali atau pasang perekatnya.","Pastikan sepatu terasa nyaman."])+"Apa jadinya jika tali diikat sebelum kaki masuk?")}
+<h3>Contoh lengkap: membuat jus jeruk</h3>
+<p><b>Bahan dan alat:</b> 1 jeruk segar, 1 gelas air matang, 1 sendok makan gula (sesuai selera), gelas bersih, sendok, pisau, dan pemeras jeruk jika ada.</p>
+${ol(["Siapkan bahan dan alat.","Cuci tangan dan jeruk sampai bersih.","Belah jeruk menjadi dua. <b>Hati-hati memakai pisau, mintalah bantuan orang dewasa.</b>","Peras jeruk dengan pemeras atau tangan. Jangan sampai bijinya masuk gelas.","Tuangkan air secukupnya dan air perasan jeruk ke dalam gelas.","Masukkan gula.","Aduk sampai gula larut.","Sajikan jus jeruk."])}
+${box("tip","💡 Perintah \"Buat jus jeruk!\" saja bisa membingungkan. Jelaskan langkah dan takarannya.")}`},
+{sub:"C",title:"Menulis Pseudocode",html:()=>`
+<p><b>Pseudocode</b> (dibaca "syu-dokod") adalah cara menulis instruksi secara urut dan terstruktur dengan bahasa yang mudah dipahami, bukan bahasa pemrograman yang rumit. Pseudocode membantu menuliskan ide dengan jelas sebelum dibuat menjadi program.</p>
+<h3>Aturan menulis pseudocode</h3>
+${ol(["Awali dengan kata <b>Mulai</b>.","Tulis langkah satu per satu secara berurutan.","Gunakan kata kerja aktif: ambil, masukkan, tuang, aduk, sajikan.","Satu langkah berisi satu perintah.","Akhiri dengan kata <b>Selesai</b>."])}
+<pre>Mulai
+  Ambil gelas
+  Masukkan teh ke dalam gelas
+  Tuangkan air panas ke dalam gelas
+Selesai</pre>
+<p>Hati-hati dengan air panas dan mintalah bantuan orang dewasa. Contoh pseudocode juga ditemukan saat menyiapkan meja makan, mencuci baju, membaca resep, atau menjelaskan cara bermain gim.</p>`},
+{sub:"C",title:"Menguji dan Memperbaiki Instruksi",html:()=>`
+<p>Instruksi yang sudah ditulis belum tentu benar. <b>Menguji instruksi</b> berarti membayangkan atau mencoba langkahnya satu per satu. Jika masih membingungkan atau tidak masuk akal, perbaiki.</p>
+${flow(["✏️ Tulis","▶️ Coba","🔍 Temukan yang kurang","🛠️ Perbaiki","🔁 Coba lagi"])}
+<h3>Contoh: robot Arif menyusun balok</h3>
+<p>Awalnya Arif menulis: Mulai, Ambil balok, Susun balok, Selesai. Balok jatuh karena instruksi tentang <b>ukuran balok</b> belum ditulis.</p>
+${fig(PIC.balok(),"Instruksi yang rinci membuat susunan stabil.")}
+<pre>Mulai
+  Ambil balok ukuran paling besar
+  Susun balok itu di bagian paling bawah
+  Ambil balok ukuran terbesar kedua
+  Susun balok itu di atas balok pertama
+  Ulangi pola dari besar ke kecil
+Selesai</pre>
+${box("tip","💡 Mainkan peran \"programmer\" dan \"robot\" bersama teman. Robot hanya boleh melakukan yang diperintahkan.")}`},
+{sub:"★",title:"Rangkuman dan Istilah Penting",html:()=>`
+${box("sum","<b>Poin penting:</b>"+ul(["Pahami masalah dan penyebabnya sebelum mencari solusi.","Rantai 5 Mengapa membantu menemukan penyebab utama.","Berpikir komputasional: dekomposisi, pengenalan pola, abstraksi, dan algoritma.","Instruksi harus logis, urut, dan jelas.","Uji instruksi, lalu perbaiki jika perlu."]))}
+<div class="tw"><table><tr><th>Istilah</th><th>Arti</th></tr>${[["Masalah","Keadaan yang tidak sesuai atau membuat tidak nyaman"],["Analisis masalah","Mencari tahu mengapa masalah terjadi"],["Berpikir komputasional","Cara berpikir teratur, sistematis, dan logis untuk memecahkan masalah"],["Dekomposisi","Memecah masalah besar menjadi bagian kecil"],["Pengenalan pola","Menemukan hal yang berulang atau beraturan"],["Abstraksi","Fokus pada hal penting"],["Algoritma","Urutan langkah untuk menyelesaikan masalah atau tugas"],["Pseudocode","Instruksi terstruktur dengan bahasa yang mudah dipahami"]].map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td></tr>`).join("")}</table></div>
+<h3>🌟 Tantangan di rumah: jadwal harian</h3>
+${ol(["Tulis semua kegiatan dari pagi sampai malam.","Susun dari yang paling penting sampai yang bisa dilakukan terakhir.","Tambahkan waktu untuk setiap kegiatan.","Periksa lagi agar tidak ada yang terlupa.","Tempel di meja belajar atau pintu kamar."])}
+<h3>💭 Renungkan</h3>
+${ul(["Bagian mana yang paling berkesan bagimu? Mengapa?","Masalah apa yang bisa kamu selesaikan dengan berpikir komputasional?","Apa kesulitanmu saat menulis instruksi, dan bagaimana mengatasinya?"])}`}
+];
+const GOALS=["Memahami masalah sehari-hari dan mencari penyebabnya, termasuk dengan metode 5 Mengapa.","Memahami dan menerapkan cara berpikir komputasional (dekomposisi, pengenalan pola, abstraksi, algoritma) untuk menemukan solusi.","Membuat instruksi yang logis, jelas, dan berurutan, termasuk dalam bentuk pseudocode, lalu mengujinya."];
+const KISI=[["A. Memahami Masalah","Masalah, penyebab, akibat, solusi; 5 Mengapa","Mengenali masalah dan bagian-bagiannya, lalu menentukan penyebab utama dan solusi yang sesuai"],["B. Memecahkan Masalah","Langkah sistematis; dekomposisi, pola, abstraksi, algoritma; tips","Menjelaskan konsep dan menerapkannya pada masalah sehari-hari"],["C. Instruksi Logis","Instruksi terstruktur, pseudocode, pengujian","Mengurutkan, menulis, menguji, dan memperbaiki instruksi"]];
+const mapSvg=()=>svg("0 0 360 300","Peta konsep urutan belajar",R(70,4,220,42,"#4b45c6")+T(180,31,"Berpikir Komputasional",15,"#fff")+`<path d="M180 46v18" stroke="#4b45c6" stroke-width="3"/>`+[["A. Pahami masalah","Apa? Mengapa? 5 Mengapa","#eeeafd"],["B. Pecahkan secara sistematis","Dekomposisi • Pola • Abstraksi • Algoritma","#e6f6f4"],["C. Tulis instruksi","Logis • Pseudocode • Uji","#fff4da"]].map((a,i)=>{const y=64+i*82;return R(20,y,320,58,a[2],"#4b45c6")+T(180,y+25,a[0],15)+T(180,y+45,a[1],12,"#56608a",500)+(i<2?T(180,y+76,"▼",15,"#b4245f"):"")}).join(""),440);
+const petaHtml=()=>`<div class="card"><h2>🎯 Tujuan Pembelajaran</h2><p>Setelah belajar, kamu mampu:</p>${ol(GOALS)}</div>
+<div class="card"><h2>📋 Kisi-kisi Materi</h2><div class="tw"><table><tr><th>Subbab</th><th>Materi</th><th>Indikator: siswa mampu</th></tr>${KISI.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]}</td></tr>`).join("")}</table></div><p>Uji pemahaman berisi 15 soal acak: 5 mudah, 5 sedang, 5 sulit. Setiap subbab diwakili.</p></div>
+<div class="card"><h2>🗺️ Peta Konsep</h2>${fig(mapSvg(),"Ikuti urutan A, B, lalu C.")}</div>`;
+const IDENT=`Mata pelajaran: <b>Koding dan Kecerdasan Artifisial</b> · SD/MI Kelas V<br>Bab 1: Berpikir Komputasional: Menemukan Solusi`;
+const SUMBER="Sumber materi: Koding dan Kecerdasan Artifisial untuk SD/MI Kelas V, Cahaya Arifin, Fedora, dan Muhammad Muslim Machbub Sulthony, Kemendikdasmen, 2025. Ilustrasi dan soal modul ini dibuat baru.";
+/* ===== BANK SOAL =====
+ t: mc (pilihan; o[0] = benar) | tf (a: true/false) | match (p: pasangan) | short (k: jawaban diterima) | order (s: urutan benar) */
+const mc=(s,l,q,o,e,h)=>({t:"mc",s,l,q,o,e,h});
+const tf=(s,l,q,a,e,h)=>({t:"tf",s,l,q,a,e,h});
+const mt=(s,l,q,p,e,h)=>({t:"match",s,l,q,p,e,h});
+const sh=(s,l,q,k,e,h)=>({t:"short",s,l,q,k,e,h});
+const od=(s,l,q,st,e,h)=>({t:"order",s,l,q,s_:st,e,h});
+
+const DRILL=[
+{name:"Tahap 1: Detektif Masalah",desc:"Pahami masalah dan penyebabnya.",qs:[
+mc("A",1,"Dito datang ke kelas dan baru sadar botol minumnya tertinggal. Apa yang sebaiknya ia lakukan lebih dulu agar kejadian ini tidak terulang?",["Mencari tahu mengapa botolnya tertinggal","Menyalahkan adiknya","Membeli lima botol baru","Berhenti membawa minum"],"Memahami masalah dan penyebabnya adalah langkah pertama menuju solusi.","Solusi yang tepat butuh penyebab yang jelas."),
+mt("A",2,"Pasangkan setiap kalimat dengan jenisnya.",[["Tanaman di kelas layu","Masalah"],["Tidak ada jadwal menyiram","Penyebab"],["Kelas jadi terlihat kurang segar","Akibat"],["Membuat giliran piket menyiram","Solusi"]],"Masalah adalah yang terjadi, penyebab menjawab mengapa, akibat adalah dampaknya, dan solusi adalah tindakan mengatasinya.","Tanyakan: apa yang terjadi, mengapa, apa dampaknya, dan apa tindakannya?"),
+od("A",3,"Susun rantai Mengapa untuk masalah \"Sinta terlambat ke sekolah\", mulai dari jawaban Mengapa pertama.",["Karena Sinta bangun kesiangan","Karena Sinta tidur terlalu malam","Karena Sinta mengerjakan PR sampai larut","Karena Sinta baru mulai mengerjakan PR menjelang tidur","Karena Sinta belum punya jadwal belajar"],"Setiap jawaban menjadi hal yang ditanyakan berikutnya. Penyebab utamanya: belum punya jadwal belajar, sehingga solusinya membuat jadwal.","Mulai dari penyebab yang paling dekat dengan keterlambatan.")]},
+{name:"Tahap 2: Empat Jurus",desc:"Latih dekomposisi, pola, abstraksi, dan algoritma.",qs:[
+mc("B",1,"Kelompokmu membagi tugas membuat mading menjadi: memilih tema, menulis artikel, membuat hiasan, dan menempel. Cara ini disebut ...",["Dekomposisi","Abstraksi","Pengenalan pola","Pseudocode"],"Tugas besar dipecah menjadi bagian kecil, itulah dekomposisi.","Perhatikan kata \"membagi menjadi\"."),
+sh("B",1,"Lanjutkan pola bilangan: 3, 6, 9, 12, ... Tulis satu angka berikutnya.",["15","limabelas"],"Setiap angka bertambah 3, jadi 12 + 3 = 15.","Hitung selisih dua angka yang berdekatan."),
+mt("B",2,"Pasangkan kegiatan dengan cara berpikir komputasional yang paling sesuai.",[["Memecah tugas bersih kelas menjadi beberapa bagian","Dekomposisi"],["Menyadari hujan sering turun tiap sore minggu ini","Pengenalan pola"],["Hanya mencatat waktu dan tempat dari pengumuman panjang","Abstraksi"],["Menulis urutan langkah mencuci tangan","Algoritma"]],"Pecah = dekomposisi, berulang = pola, hal penting = abstraksi, urutan langkah = algoritma.","Cari kata kunci: pecah, berulang, penting, urutan."),
+od("B",2,"Susun cara memecahkan masalah secara sistematis.",["Amati masalahnya","Cari penyebabnya","Rencanakan solusinya","Susun langkah-langkahnya"],"Kita mengamati, mencari penyebab, merencanakan solusi, lalu menyusun langkah.","Kita belum bisa merencanakan solusi sebelum tahu penyebab.")]},
+{name:"Tahap 3: Ahli Instruksi",desc:"Susun, uji, dan perbaiki instruksi.",qs:[
+od("C",1,"Susun instruksi memakai sepatu bertali.",["Ambil sepasang sepatu","Masukkan kaki ke dalam sepatu","Ikat tali sepatu","Pastikan ikatan dan sepatu terasa nyaman"],"Tali baru diikat setelah kaki masuk, lalu kenyamanannya diperiksa.","Bayangkan kamu melakukannya."),
+mc("C",2,"Manakah instruksi yang paling jelas untuk \"robot\"?",["Ambil satu buku Matematika dari atas meja","Ambil itu","Bereskan semuanya","Lakukan seperti biasa"],"Instruksi ini menyebut tindakan, jumlah, benda, dan tempatnya.","Pilih yang tidak membuat robot menebak."),
+sh("C",2,"Pseudocode diawali kata \"Mulai\" dan diakhiri kata ...",["selesai"],"Kata \"Selesai\" menandai semua langkah sudah berakhir.","Satu kata, tanda langkah berakhir."),
+mc("C",3,"Robot diperintah: Mulai, Isi gelas, Selesai. Robot mengisi gelas dengan pasir. Perbaikan terbaik adalah ...",["Menyebutkan dengan jelas gelas diisi apa dan seberapa banyak","Menghapus kata Mulai","Mengulang perintah yang sama lebih keras","Menggabungkan semua kata tanpa urutan"],"Instruksi diuji, bagian yang kurang jelas ditemukan, lalu diperbaiki.","Informasi apa yang belum diketahui robot?")]}
+];
+
+const BANK=[
+/* mudah */
+mc("A",1,"Manakah yang merupakan contoh masalah sehari-hari?",["Kotak bekal tertinggal sehingga tidak bisa makan saat istirahat","Tas sudah disiapkan dengan lengkap","Datang ke sekolah tepat waktu","Meja belajar sudah rapi"],"Masalah adalah keadaan yang tidak sesuai atau membuat tidak nyaman."),
+tf("A",1,"Memahami masalah adalah langkah pertama untuk menemukan solusi.",true,"Tanpa memahami masalah dan penyebabnya, solusi sulit ditemukan."),
+sh("A",1,"Pada Metode Rantai 5 Mengapa, kata tanya apa yang diulang-ulang?",["mengapa","kenapa"],"Kita bertanya \"Mengapa?\" berulang untuk menemukan penyebab utama."),
+mc("B",1,"Berpikir komputasional adalah ...",["cara berpikir teratur, logis, dan sistematis untuk memecahkan masalah","kemampuan mengetik dengan cepat","kebiasaan bermain komputer setiap hari","cara menyalin jawaban dari komputer"],"Berpikir komputasional adalah cara memecahkan masalah, dan bisa dipakai tanpa komputer."),
+mc("B",1,"Fokus pada informasi yang penting disebut ...",["Abstraksi","Dekomposisi","Algoritma","Pengenalan pola"],"Abstraksi menyederhanakan masalah dengan fokus pada hal penting."),
+tf("B",1,"Algoritma hanya dapat digunakan oleh komputer.",false,"Manusia juga memakai algoritma, misalnya saat menyikat gigi."),
+sh("B",1,"Lengkapi pola huruf: B, D, F, H, ... Tulis satu huruf berikutnya.",["j"],"Pola melompati satu huruf: setelah H lompati I, lalu J."),
+tf("C",1,"Instruksi yang baik ditulis jelas dan berurutan.",true,"Instruksi yang jelas dan urut mudah diikuti dan dapat menjadi algoritma."),
+mc("C",1,"Kata pertama dalam penulisan pseudocode yang kamu pelajari adalah ...",["Mulai","Selesai","Ulangi","Periksa"],"\"Mulai\" menunjukkan awal semua langkah."),
+/* sedang */
+mc("A",2,"Halaman kelas sering penuh sampah. Pertanyaan yang paling tepat untuk mencari penyebabnya adalah ...",["Mengapa sampah sering berserakan di halaman?","Apa warna sapu di kelas?","Siapa yang paling tinggi di kelas?","Kapan libur sekolah dimulai?"],"Pertanyaan Mengapa mengarah pada penyebab masalah."),
+mt("A",2,"Pasangkan pertanyaan dengan jawabannya untuk kasus buku basah.",[["Apa yang terjadi?","Buku Lani basah"],["Mengapa terjadi?","Botol minum di tas tidak tertutup rapat"],["Apa akibatnya?","Tulisan di buku sulit dibaca"],["Bagaimana mencegahnya?","Memeriksa tutup botol sebelum dimasukkan ke tas"]],"Empat pertanyaan ini membantu memahami masalah secara lengkap."),
+tf("A",2,"Setiap masalah pasti hanya mempunyai satu penyebab.",false,"Satu masalah bisa punya beberapa penyebab, misalnya antrean panjang di kantin."),
+mc("B",2,"Jadwal piket Rio selalu jatuh setiap hari Selasa. Karena itu, setiap Senin malam ia ingat untuk bersiap. Rio memakai ...",["Pengenalan pola","Dekomposisi","Pengujian instruksi","Mengabaikan masalah"],"Rio melihat kejadian yang berulang dan memperkirakan yang akan terjadi."),
+mc("B",2,"Manakah contoh dekomposisi saat menyiapkan pentas kelas?",["Membaginya menjadi latihan, kostum, panggung, dan undangan","Mengerjakan semuanya sekaligus tanpa rencana","Hanya memikirkan warna undangan","Menunggu teman menyelesaikan semuanya"],"Dekomposisi memecah tugas besar menjadi bagian kecil."),
+od("B",2,"Susun algoritma menanam biji dalam pot kosong.",["Isi pot dengan tanah","Buat lubang kecil pada tanah","Masukkan biji ke dalam lubang","Tutup lubang dengan tanah","Siram tanah dengan sedikit air"],"Setiap langkah membutuhkan hasil langkah sebelumnya. Menyiram dilakukan setelah biji tertutup."),
+sh("B",2,"Urutan langkah untuk menyelesaikan masalah atau tugas disebut ...",["algoritma","algoritme"],"Itulah pengertian algoritma."),
+mt("C",2,"Pasangkan aturan pseudocode dengan contohnya.",[["Penanda awal","Mulai"],["Penanda akhir","Selesai"],["Satu langkah satu perintah","Ambil sendok"],["Dua perintah tercampur (perlu dipisah)","Tuang air lalu aduk"]],"Setiap baris pseudocode sebaiknya berisi satu perintah dengan kata kerja aktif."),
+mc("C",2,"Apa kegunaan pseudocode?",["Menuliskan ide langkah dengan jelas sebelum dibuat menjadi program","Mempercantik gambar","Menyembunyikan urutan langkah","Mengganti semua kata dengan angka rumit"],"Pseudocode memakai bahasa mudah untuk merancang langkah."),
+od("C",2,"Susun pseudocode mengisi air ke botol bertutup yang masih tertutup.",["Mulai","Buka tutup botol","Tuangkan air ke dalam botol","Pasang kembali tutup botol","Selesai"],"Botol harus dibuka sebelum diisi, lalu ditutup lagi."),
+/* sulit */
+mc("A",3,"PR Beni sering tertinggal. Rantainya: PR tidak masuk tas → tas disiapkan terburu-buru di pagi hari → Beni tidak menyiapkan tas malam hari → Beni tidak punya kebiasaan atau jadwal menyiapkan tas. Solusi yang paling menyasar penyebab utama adalah ...",["Membuat jadwal tetap untuk menyiapkan tas setiap malam","Berlari lebih cepat ke sekolah","Meminjam PR teman","Membeli tas yang lebih besar"],"Solusi terbaik mengatasi penyebab paling dasar, yaitu belum ada jadwal atau kebiasaan."),
+mc("A",3,"Nia sudah memasang pengingat agar tidak lupa membawa buku, tetapi seminggu kemudian masih lupa. Tindakan terbaik adalah ...",["Memeriksa apakah solusinya berjalan dan mencari lagi penyebab utamanya","Menganggap masalah tidak bisa diselesaikan","Menyalahkan pembuat jadwal","Tetap melakukan hal sama tanpa diperiksa"],"Solusi perlu diperiksa. Jika masalah berulang, penyebab utamanya mungkin belum teratasi."),
+mc("B",3,"Tara ingin menemukan buku \"Laut Biru\" di rak yang disusun menurut huruf awal judul. Informasi yang paling penting adalah ...",["Judul dan huruf awalnya","Warna dinding perpustakaan","Poster lomba di dekat pintu","Jumlah kursi baca"],"Abstraksi memilih informasi yang sesuai dengan tujuan."),
+sh("B",3,"Lanjutkan pola bilangan: 2, 5, 9, 14, 20, ... Tulis satu angka berikutnya.",["27","duapuluhtujuh"],"Tambahannya 3, 4, 5, 6, lalu 7. Jadi 20 + 7 = 27."),
+mt("B",3,"Kasus: kamu sering terlambat mengumpulkan tugas. Pasangkan.",[["Membagi masalah: mencatat, mengerjakan, mengumpulkan","Dekomposisi"],["Terlambat selalu terjadi jika tugas tidak dicatat","Pengenalan pola"],["Memusatkan perhatian pada catatan tenggat tugas","Abstraksi"],["Catat tugas, atur waktu, kerjakan, periksa, kumpulkan","Algoritma"]],"Keempat cara dapat dipakai bersama pada satu masalah."),
+mc("C",3,"Pseudocode: (1) Mulai, (2) Tuang air ke gelas, (3) Ambil gelas, (4) Selesai. Perbaikan yang tepat adalah ...",["Menukar langkah 2 dan 3","Menghapus langkah 3","Memindahkan Selesai ke awal","Menggabungkan langkah 2 dan 3"],"Gelas harus diambil dahulu sebelum diisi, dan tiap perintah tetap terpisah."),
+od("C",3,"Susun instruksi robot untuk membuat menara tiga balok (besar, sedang, kecil) yang stabil.",["Mulai","Letakkan balok besar di lantai","Letakkan balok sedang di atas balok besar","Letakkan balok kecil di atas balok sedang","Selesai"],"Balok disusun dari yang terbesar di bawah sampai terkecil di atas."),
+tf("C",3,"Jika instruksi diawali \"Mulai\" dan diakhiri \"Selesai\", instruksi itu pasti sudah benar.",false,"Isi dan urutannya tetap harus diuji. Mungkin ada langkah yang terlewat atau kurang jelas.")
+];
+/* ===== UTILITAS ===== */
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+const TYPE={mc:["Pilihan ganda","Pilih satu jawaban."],tf:["Benar atau salah","Tentukan pernyataan ini benar atau salah."],match:["Menjodohkan","Pilih pasangan untuk setiap baris. Semua harus tepat."],short:["Isian singkat","Ketik jawaban singkat. Huruf besar atau kecil tidak berpengaruh."],order:["Mengurutkan","Gunakan tombol ▲ ▼ sampai urutannya tepat. Jika susunan sudah sesuai, tekan tombol konfirmasi."]};
+const LV=["","Mudah","Sedang","Sulit"];
+/* Siapkan soal untuk satu sesi: opsi dan urutan diacak */
+function prep(q){
+ const x={q,ans:null};
+ if(q.t==="mc")x.opts=shuffle(q.o);
+ if(q.t==="match"){x.rows=shuffle(q.p);x.choices=shuffle(q.p.map(p=>p[1]));x.ans=x.rows.map(()=>"")}
+ if(q.t==="order"){do{x.cur=shuffle(q.s_)}while(x.cur.join("|")===q.s_.join("|"));x.touched=false}
+ return x;
+}
+function filled(x){const t=x.q.t;if(t==="match")return x.ans.every(v=>v);if(t==="order")return x.touched;if(t==="short")return !!x.ans&&norm(x.ans)!=="";return x.ans!==null}
+function correct(x){const q=x.q;if(!filled(x))return false;
+ if(q.t==="mc")return x.ans===q.o[0];
+ if(q.t==="tf")return x.ans===q.a;
+ if(q.t==="short")return q.k.map(norm).includes(norm(x.ans));
+ if(q.t==="match")return x.rows.every((r,i)=>x.ans[i]===r[1]);
+ return x.cur.join("|")===q.s_.join("|");
+}
+const keyText=q=>q.t==="mc"?esc(q.o[0]):q.t==="tf"?(q.a?"Benar":"Salah"):q.t==="short"?esc(q.k[0]):q.t==="match"?ul(q.p.map(p=>esc(p[0])+" ➜ <b>"+esc(p[1])+"</b>")):ol(q.s_.map(esc));
+function yourText(x){const t=x.q.t;if(!filled(x))return "<i>Tidak dijawab</i>";if(t==="match")return ul(x.rows.map((r,i)=>esc(r[0])+" ➜ "+esc(x.ans[i])));if(t==="order")return ol(x.cur.map(esc));if(t==="tf")return x.ans?"Benar":"Salah";return esc(x.ans)}
+/* Gambar area jawaban ke dalam elemen el */
+function answerUI(el,x,locked,onChange){
+ const q=x.q, again=()=>{answerUI(el,x,locked,onChange)};
+ el.innerHTML="";
+ if(q.t==="mc"||q.t==="tf"){
+  const list=q.t==="mc"?x.opts.map(o=>[o,o]):[[true,"✔️ Benar"],[false,"✖️ Salah"]];
+  list.forEach(([v,label],i)=>{const b=document.createElement("button");b.className="opt";b.disabled=locked;
+   b.innerHTML=`<b>${"ABCD"[i]}.</b><span>${esc(label)}</span>`;
+   if(x.ans===v)b.classList.add("sel");
+   if(locked){const right=q.t==="mc"?v===q.o[0]:v===q.a;if(right)b.classList.add("good");else if(x.ans===v)b.classList.add("bad")}
+   b.setAttribute("aria-pressed",x.ans===v);
+   b.onclick=()=>{x.ans=v;again();onChange()};el.appendChild(b)});
+ } else if(q.t==="short"){
+  el.innerHTML=`<label for="isian">Jawabanmu</label><input type="text" id="isian" autocomplete="off" ${locked?"disabled":""} value="${esc(x.ans||"")}">`;
+  el.querySelector("input").oninput=e=>{x.ans=e.target.value;onChange()};
+ } else if(q.t==="match"){
+  x.rows.forEach((r,i)=>{const d=document.createElement("div");d.className="pair";
+   d.innerHTML=`<span>${esc(r[0])}</span><select aria-label="Pasangan untuk ${esc(r[0])}" ${locked?"disabled":""}><option value="">-- pilih --</option>${x.choices.map(c=>`<option ${x.ans[i]===c?"selected":""}>${esc(c)}</option>`).join("")}</select>`;
+   d.querySelector("select").onchange=e=>{x.ans[i]=e.target.value;onChange()};el.appendChild(d)});
+ } else {
+  x.cur.forEach((s,i)=>{const d=document.createElement("div");d.className="step";
+   d.innerHTML=`<b>${i+1}.</b><span>${esc(s)}</span><button aria-label="Naikkan">▲</button><button aria-label="Turunkan">▼</button>`;
+   const [u,dn]=d.querySelectorAll("button");u.disabled=locked||i===0;dn.disabled=locked||i===x.cur.length-1;
+   const move=j=>{[x.cur[i],x.cur[j]]=[x.cur[j],x.cur[i]];x.touched=true;again();onChange()};
+   u.onclick=()=>move(i-1);dn.onclick=()=>move(i+1);el.appendChild(d)});
+  if(!locked){const b=document.createElement("button");b.className="btn alt";b.style.marginTop="10px";b.textContent=x.touched?"✔ Urutan tersimpan":"Konfirmasi urutan ini";b.onclick=()=>{x.touched=true;again();onChange()};el.appendChild(b)}
+ }
+}
+const qHead=x=>`<span class="tag">Subbab ${x.q.s}</span><span class="tag">${LV[x.q.l]}</span><span class="tag">${TYPE[x.q.t][0]}</span><h3>${esc(x.q.q)}</h3><p style="color:var(--soft);font-size:.9rem">📌 ${TYPE[x.q.t][1]}</p>`;
+
+/* ===== NAVIGASI ===== */
+const MENU=[["home","🏠 Menu Utama"],["peta","🗺️ Peta Belajar"],["materi","📖 Materi"],["latihan","✏️ Latihan"],["ujian","🏆 Uji Pemahaman"]];
+let view="home", lesson=0, drill=null, exam=null;
+function percent(){return Math.round((prog.read.length+prog.drill.length+(prog.best!==null?1:0))/(LESSONS.length+DRILL.length+1)*100)}
+function header(){
+ $("#pgTxt").textContent="Progres "+percent()+"%";
+ $("#nav").innerHTML=MENU.map(m=>`<button data-go="${m[0]}" class="${view===m[0]?"on":""}">${m[1]}</button>`).join("");
+ }
+function go(v){view=v;header();VIEWS[v]();window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+const backBtn=`<button class="btn alt" data-go="home">🏠 Menu Utama</button>`;
+
+const VIEWS={
+home(){app.innerHTML=`<div class="card hero"><div><h1>Berpikir Komputasional: Menemukan Solusi</h1><p>${IDENT}</p><p>Ayo jadi detektif pemecah masalah!</p><div class="row"><button class="btn" data-go="materi">▶ ${prog.read.length?"Lanjut Belajar":"Mulai Belajar"}</button></div></div><figure>${robot()}</figure></div>
+<div class="card"><b>Progres belajarmu: ${percent()}%</b><div class="prog"><div style="width:${percent()}%"></div></div><p>📖 Materi ${prog.read.length}/${LESSONS.length} · ✏️ Latihan ${prog.drill.length}/${DRILL.length} tahap · 🏆 Nilai terbaik: ${prog.best===null?"belum ada":prog.best}</p><button class="btn alt" id="reset">Hapus progres</button></div>
+<div class="grid">${[["peta","🗺️","Peta Belajar","Tujuan, kisi-kisi, peta konsep"],["materi","📖","Materi","Penjelasan, contoh, tips, rangkuman"],["latihan","✏️","Latihan Terbimbing","3 tahap dengan petunjuk"],["ujian","🏆","Uji Pemahaman","15 soal acak dan nilai otomatis"]].map(a=>`<button class="tile" data-go="${a[0]}"><i>${a[1]}</i><b>${a[2]}</b><span>${a[3]}</span></button>`).join("")}</div>
+<p style="font-size:.82rem;color:var(--soft)">${SUMBER}</p>`;
+ let armed=false;$("#reset").onclick=e=>{if(!armed){armed=true;e.target.textContent="Tekan sekali lagi untuk menghapus";return}prog={read:[],drill:[],best:null};saveProg();go("home")};
+},
+peta(){app.innerHTML=petaHtml()+`<div class="row">${backBtn}<button class="btn" data-go="materi">Mulai Materi ➜</button></div>`},
+materi(){const L=LESSONS[lesson], done=prog.read.includes(lesson);
+ app.innerHTML=`<div class="chips">${LESSONS.map((l,i)=>`<button data-l="${i}" class="${i===lesson?"on":""} ${prog.read.includes(i)?"done":""}">${prog.read.includes(i)?"✓ ":""}${l.sub} · ${i+1}</button>`).join("")}</div>
+<div class="prog" title="Materi selesai"><div style="width:${prog.read.length/LESSONS.length*100}%"></div></div><p>${prog.read.length} dari ${LESSONS.length} bagian selesai</p>
+<article class="card"><span class="tag">${L.sub==="★"?"Penutup":"Subbab "+L.sub}</span><h2>${L.title}</h2>${L.html()}</article>
+<div class="row"><button class="btn alt" id="prev" ${lesson===0?"disabled":""}>⬅ Sebelumnya</button><button class="btn" id="next">${done?"":"✓ Selesai, "}${lesson===LESSONS.length-1?"ke Latihan ➜":"Lanjut ➜"}</button></div>
+<div class="row">${backBtn}<button class="btn alt" id="printBtn">🖨️ Cetak Semua Materi</button></div>`;
+ app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lesson=+b.dataset.l;go("materi")});
+ const on=$(".chips .on");if(on)on.parentNode.scrollLeft=on.offsetLeft-60;
+ $("#prev").onclick=()=>{lesson--;go("materi")};
+ $("#next").onclick=()=>{if(!done){prog.read.push(lesson);saveProg()}if(lesson<LESSONS.length-1){lesson++;go("materi")}else go("latihan")};
+ $("#printBtn").onclick=()=>{buildPrint();window.print()};
+},
+latihan(){
+ if(!drill){app.innerHTML=`<div class="card"><h2>✏️ Latihan Terbimbing</h2><p><b>Petunjuk:</b> mulai dari Tahap 1. Baca soal, jawab, lalu tekan <b>Periksa Jawaban</b>. Jawaban benar dan pembahasan muncul setelah itu. Kamu boleh membuka petunjuk. Urutan soal diacak setiap tahap dimulai.</p></div>
+<div class="grid">${DRILL.map((d,i)=>`<button class="tile" data-d="${i}"><i>${prog.drill.includes(i)?"✅":["🔍","🧩","🤖"][i]}</i><b>${d.name}</b><span>${d.desc} (${d.qs.length} soal)</span></button>`).join("")}</div>${backBtn}`;
+  app.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{startDrill(+b.dataset.d)});return}
+ const d=drill;
+ if(d.i>=d.list.length){const n=d.list.length;
+  app.innerHTML=`<div class="card"><h2>🎉 ${DRILL[d.stage].name} selesai!</h2><p>Jawaban tepat: <b>${d.right}</b> dari ${n}. Belum tepat: <b>${n-d.right}</b>.</p><p>${d.right===n?"Hebat! Semua jawabanmu tepat.":"Bagus, kamu sudah berlatih. Baca lagi pembahasan, lalu ulangi tahap ini."}</p><div class="row"><button class="btn" id="redo">🔄 Ulangi Tahap</button>${d.stage<DRILL.length-1?`<button class="btn" id="nx">Tahap Berikutnya ➜</button>`:`<button class="btn" data-go="ujian">Ke Uji Pemahaman ➜</button>`}<button class="btn alt" id="list">Daftar Tahap</button>${backBtn}</div></div>`;
+  $("#redo").onclick=()=>startDrill(d.stage);if($("#nx"))$("#nx").onclick=()=>startDrill(d.stage+1);$("#list").onclick=()=>{drill=null;go("latihan")};return}
+ const x=d.list[d.i];
+ app.innerHTML=`<p><b>${DRILL[d.stage].name}</b> · Soal ${d.i+1} dari ${d.list.length}</p><div class="prog"><div style="width:${(d.i+(x.checked?1:0))/d.list.length*100}%"></div></div>
+<div class="card">${qHead(x)}<div id="ans"></div><div id="hint"></div><div id="fb"></div><div class="row">${x.checked?`<button class="btn" id="cont">${d.i===d.list.length-1?"Lihat Hasil":"Soal Berikutnya"} ➜</button>`:`<button class="btn" id="check">Periksa Jawaban</button><button class="btn alt" id="hb">💡 Petunjuk</button>`}</div></div><div class="row"><button class="btn alt" id="list">Daftar Tahap</button>${backBtn}</div>`;
+ answerUI($("#ans"),x,!!x.checked,()=>{if($("#fb"))$("#fb").innerHTML=""});
+ $("#list").onclick=()=>{drill=null;go("latihan")};
+ if(x.checked){const ok=correct(x);$("#fb").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?"✅ Tepat! Cara berpikirmu bagus.":"🌱 Belum tepat. Tidak apa-apa, kita belajar dari sini."}</b><div><b>Jawaban benar:</b> ${keyText(x.q)}</div><p><b>Pembahasan:</b> ${esc(x.q.e)}</p></div>`;
+  $("#cont").onclick=()=>{d.i++;if(d.i>=d.list.length&&!prog.drill.includes(d.stage)){prog.drill.push(d.stage);saveProg()}go("latihan")}}
+ else{$("#hb").onclick=()=>$("#hint").innerHTML=`<div class="tip">💡 ${esc(x.q.h)}</div>`;
+  $("#check").onclick=()=>{if(!filled(x)){$("#fb").innerHTML=`<div class="fb bad">Lengkapi jawabanmu dulu, ya.${x.q.t==="order"?" Jika susunan sudah sesuai, tekan Konfirmasi urutan ini.":""}</div>`;return}x.checked=true;if(correct(x))d.right++;VIEWS.latihan()}}
+},
+ujian(){
+ if(!exam){app.innerHTML=`<div class="card"><h2>🏆 Uji Pemahaman</h2>${ul(["15 soal: 5 mudah, 5 sedang, 5 sulit.","Soal dipilih dari bank "+BANK.length+" soal. Urutan soal dan pilihan diacak setiap sesi.","Bentuk soal beragam: pilihan ganda, benar-salah, menjodohkan, isian singkat, atau mengurutkan.","Setiap soal bernilai sama. Soal menjodohkan dan mengurutkan harus tepat seluruhnya.","Nilai = jumlah benar ÷ 15 × 100.","Pembahasan muncul setelah jawaban dikumpulkan. Tidak ada batas waktu."])}<label for="nama">Nama siswa (boleh dikosongkan)</label><input type="text" id="nama" maxlength="50"><div class="row"><button class="btn" id="start">▶ Mulai Ujian</button>${backBtn}</div></div>`;
+  $("#start").onclick=()=>startExam($("#nama").value.trim());return}
+ exam.done?result():question();
+}
+};
+
+function startDrill(i){drill={stage:i,i:0,right:0,list:shuffle(DRILL[i].qs).map(prep)};go("latihan")}
+
+/* Ambil 5 soal per tingkat, minimal satu dari tiap subbab */
+function pickExam(){let out=[];[1,2,3].forEach(l=>{const pool=shuffle(BANK.filter(q=>q.l===l));const pick=["A","B","C"].map(s=>pool.find(q=>q.s===s));out=out.concat(pick,pool.filter(q=>!pick.includes(q)).slice(0,2))});return shuffle(out)}
+let lastOrder="";
+function startExam(name){let qs,sig;do{qs=pickExam();sig=qs.map(q=>q.q).join()}while(sig===lastOrder);lastOrder=sig;exam={name,i:0,done:false,list:qs.map(prep)};go("ujian")}
+function question(){const e=exam,x=e.list[e.i],n=e.list.length,count=()=>e.list.filter(filled).length;
+ app.innerHTML=`<p><b>Soal ${e.i+1} dari ${n}</b> · Terjawab <span id="cnt">${count()}</span></p><div class="prog"><div id="bar" style="width:${count()/n*100}%"></div></div><div class="dots">${e.list.map((y,i)=>`<button data-n="${i}" aria-label="Soal ${i+1}" class="${i===e.i?"on":""} ${filled(y)?"filled":""}">${i+1}</button>`).join("")}</div>
+<div class="card">${qHead(x)}<div id="ans"></div><div class="row"><button class="btn alt" id="prev" ${e.i===0?"disabled":""}>⬅ Sebelumnya</button><button class="btn alt" id="next" ${e.i===n-1?"disabled":""}>Berikutnya ➜</button><button class="btn" id="submit">📨 Kumpulkan</button></div><div id="warn"></div></div><div class="row">${backBtn}<span>Jawaban tetap tersimpan selama halaman tidak ditutup atau dimuat ulang.</span></div>`;
+ answerUI($("#ans"),x,false,()=>{$("#cnt").textContent=count();$("#bar").style.width=count()/n*100+"%";$(`[data-n="${e.i}"]`).classList.toggle("filled",filled(x));$("#warn").innerHTML=""});
+ const jump=i=>{e.i=i;go("ujian")};
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>jump(+b.dataset.n));
+ $("#prev").onclick=()=>jump(e.i-1);$("#next").onclick=()=>jump(e.i+1);
+ const finish=()=>{e.done=true;const s=Math.round(e.list.filter(correct).length/n*100);if(prog.best===null||s>prog.best){prog.best=s}saveProg();go("ujian")};
+ $("#submit").onclick=()=>{const left=n-count();$("#warn").innerHTML=`<div class="fb ${left?"bad":"good"}"><p>${left?`Masih ada <b>${left} soal</b> belum dijawab. Soal kosong dihitung salah.`:"Semua soal sudah dijawab."} Kumpulkan sekarang?</p><div class="row"><button class="btn" id="yes">Ya, Kumpulkan</button><button class="btn alt" id="no">Periksa Lagi</button></div></div>`;$("#yes").onclick=finish;$("#no").onclick=()=>{const k=e.list.findIndex(y=>!filled(y));if(k>=0)jump(k);else $("#warn").innerHTML=""}};
+}
+function result(){const e=exam,n=e.list.length,b=e.list.filter(correct).length,s=Math.round(b/n*100);
+ const msg=s>=85?["🌟 Luar biasa!","Kamu sangat memahami materi. Coba terapkan pada masalah nyata di sekitarmu."]:s>=70?["👍 Bagus!","Pemahamanmu sudah baik. Pelajari lagi soal yang belum tepat."]:s>=55?["💪 Terus berlatih!","Baca lagi materi dan latihan pada subbab yang masih sulit."]:["🌱 Jangan menyerah!","Pelajari materi pelan-pelan, kerjakan latihan, lalu coba lagi. Minta bantuan guru jika perlu."];
+ const per=["A","B","C"].map(k=>{const a=e.list.filter(x=>x.q.s===k);return [k,a.filter(correct).length,a.length]});
+ app.innerHTML=`<div class="card" style="text-align:center">${e.name?`<p>Nama: <b>${esc(e.name)}</b></p>`:""}<p>Nilai akhirmu</p><div class="score" id="score">${s}</div><h2>${msg[0]}</h2><p>${msg[1]}</p><p>✅ Benar: <b id="nb">${b}</b> &nbsp; ❌ Salah atau kosong: <b id="ns">${n-b}</b></p></div>
+<div class="card"><h2>📊 Hasil per Subbab</h2>${per.map(p=>`<p>Subbab ${p[0]}: ${p[1]} dari ${p[2]} benar</p><div class="prog"><div style="width:${p[1]/p[2]*100}%"></div></div>`).join("")}</div>
+<div class="row" style="margin-bottom:14px"><button class="btn" id="again">🔄 Ulangi Ujian (Soal Diacak)</button><button class="btn alt" data-go="materi">📖 Pelajari Materi</button>${backBtn}</div><h2>🔑 Kunci Jawaban dan Pembahasan</h2>
+${e.list.map((x,i)=>{const ok=correct(x);return `<div class="card"><b>${i+1}. ${esc(x.q.q)}</b><div class="fb ${ok?"good":"bad"}"><b>${ok?"✅ Benar":"❌ Belum tepat"}</b><div>Jawabanmu: ${yourText(x)}</div><div>Kunci: ${keyText(x.q)}</div><p>Pembahasan: ${esc(x.q.e)}</p></div></div>`}).join("")}`;
+ $("#again").onclick=()=>startExam(e.name);
+}
+
+/* ===== CETAK MATERI ===== */
+function buildPrint(){$("#printArea").innerHTML=`<table class="pt"><tfoot><tr><td><div class="space"></div></td></tr></tfoot><tbody><tr><td><div class="card"><h1>Berpikir Komputasional: Menemukan Solusi</h1><p>${IDENT}</p><p>Nama: ______________________ &nbsp; Kelas: ______</p><p><small>${SUMBER}</small></p></div>${petaHtml()}${LESSONS.map(l=>`<article class="card lesson"><h2>${l.sub==="★"?"":l.sub+". "}${l.title}</h2>${l.html()}</article>`).join("")}</td></tr></tbody></table>`;}
+window.addEventListener("beforeprint",buildPrint);
+go("home");
+</script>
+</body>
+</html>
